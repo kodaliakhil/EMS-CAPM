@@ -1,0 +1,51 @@
+
+### HR — List Employees
+GET http://localhost:4004/hr/Employees
+
+### HR — List flattened Employee Details
+GET http://localhost:4004/hr/EmployeeDetails
+
+### HR — Denormalized view with department/manager names
+GET http://localhost:4004/hr/EmployeeDetails?$orderby=name asc
+
+###  Admin — Create a new Department (simple POST)
+POST http://localhost:4004/admin/Departments
+Content-Type: application/json
+
+{
+  "name": "Finance",
+  "costCenter": "CC-FIN-003"
+}
+
+### Departments List
+GET http://localhost:4004/admin/Departments
+
+
+###  HR — Create an Employee referencing a Department (use department_ID from Finance creation response)
+POST http://localhost:4004/hr/Employees
+Content-Type: application/json
+
+{
+  "name": "Ravi Kumar",
+  "email": "ravi.kumar@example.com",
+  "phone": "+91-900000010",
+  "dateOfBirth": "1992-07-03",
+  "dateOfJoining": "2025-01-05",
+  "salary": 1100000.00,
+  "department_ID":"71c5ae22-4fa0-46bf-9634-ff229199a3c7"
+}
+
+
+### Update department of the employee after creating the new employee
+PATCH http://localhost:4004/hr/Employees('4db3108d-5e1c-4be6-be5a-1998d59638bd')
+Content-Type: application/json
+
+{
+    "department_ID": "71c5ae22-4fa0-46bf-9634-ff229199a3c7"
+}
+
+
+### Reports — List Assignments with flattened names
+GET http://localhost:4004/reports/AssignmentView?$select=employeeName,projectName,roleName,projectAllocation&$orderby=projectAllocation desc
+
+

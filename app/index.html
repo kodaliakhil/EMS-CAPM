@@ -1,0 +1,51 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <title> Project Preview </title>
+    <script src="https://ui5.sap.com/1.136.9/resources/sap-ui-core.js" 
+            id="sap-ui-bootstrap"
+            data-sap-ui-theme="sap_horizon"
+            data-sap-ui-bindingSyntax="complex" 
+            data-sap-ui-xx-bindingSyntax="complex"
+            data-sap-ui-resourceroots='{"assets": "assets"}' 
+            data-sap-ui-libs="sap.m,sap.uxap,sap.ui.layout,sap.f">
+    </script>
+    <link rel="stylesheet" href="assets/preview.css">
+</head>
+
+<body id="body" class="sapUiBody">
+    <script>
+        "use strict";
+        sap.ui.localResources("assets");
+        (function (jQuery, App, Page) {
+            sap.ui.getCore().attachInit(function () {
+                sap.ui.define([
+                    "sap/ui/core/mvc/Controller",
+                    "sap/ui/model/json/JSONModel"
+                ], function (Controller, JSONModel) {
+                    return Controller.extend("PreviewController", {
+                        onInit: function () {
+
+                            const data = {"Services":[{"ServiceName":"AdminService","DetailsURL":"./admin/","Metadata":"./admin/$metadata","Entities":[{"Name":"Employees","URL":"./admin/Employees","FioriURL":"$fiori-preview/AdminService/Employees#preview-app"},{"Name":"Departments","URL":"./admin/Departments","FioriURL":"$fiori-preview/AdminService/Departments#preview-app"},{"Name":"Roles","URL":"./admin/Roles","FioriURL":"$fiori-preview/AdminService/Roles#preview-app"},{"Name":"EmployeeRoles","URL":"./admin/EmployeeRoles","FioriURL":"$fiori-preview/AdminService/EmployeeRoles#preview-app"},{"Name":"Projects","URL":"./admin/Projects","FioriURL":"$fiori-preview/AdminService/Projects#preview-app"},{"Name":"Assignments","URL":"./admin/Assignments","FioriURL":"$fiori-preview/AdminService/Assignments#preview-app"},{"Name":"Leaves","URL":"./admin/Leaves","FioriURL":"$fiori-preview/AdminService/Leaves#preview-app"}],"EntitiesCount":7},{"ServiceName":"CatalogService","DetailsURL":"./catalog/","Metadata":"./catalog/$metadata","Entities":[{"Name":"Employees","URL":"./catalog/Employees","FioriURL":"$fiori-preview/CatalogService/Employees#preview-app"},{"Name":"Departments","URL":"./catalog/Departments","FioriURL":"$fiori-preview/CatalogService/Departments#preview-app"},{"Name":"Roles","URL":"./catalog/Roles","FioriURL":"$fiori-preview/CatalogService/Roles#preview-app"},{"Name":"EmployeeRoles","URL":"./catalog/EmployeeRoles","FioriURL":"$fiori-preview/CatalogService/EmployeeRoles#preview-app"},{"Name":"Projects","URL":"./catalog/Projects","FioriURL":"$fiori-preview/CatalogService/Projects#preview-app"},{"Name":"Assignments","URL":"./catalog/Assignments","FioriURL":"$fiori-preview/CatalogService/Assignments#preview-app"},{"Name":"Leaves","URL":"./catalog/Leaves","FioriURL":"$fiori-preview/CatalogService/Leaves#preview-app"}],"EntitiesCount":7},{"ServiceName":"HRService","DetailsURL":"./hr/","Metadata":"./hr/$metadata","Entities":[{"Name":"Employees","URL":"./hr/Employees","FioriURL":"$fiori-preview/HRService/Employees#preview-app"},{"Name":"Departments","URL":"./hr/Departments","FioriURL":"$fiori-preview/HRService/Departments#preview-app"},{"Name":"Projects","URL":"./hr/Projects","FioriURL":"$fiori-preview/HRService/Projects#preview-app"},{"Name":"Roles","URL":"./hr/Roles","FioriURL":"$fiori-preview/HRService/Roles#preview-app"},{"Name":"Leaves","URL":"./hr/Leaves","FioriURL":"$fiori-preview/HRService/Leaves#preview-app"},{"Name":"Assignments","URL":"./hr/Assignments","FioriURL":"$fiori-preview/HRService/Assignments#preview-app"},{"Name":"EmployeeDetails","URL":"./hr/EmployeeDetails","FioriURL":"$fiori-preview/HRService/EmployeeDetails#preview-app"}],"EntitiesCount":7},{"ServiceName":"ReportingService","DetailsURL":"./reports/","Metadata":"./reports/$metadata","Entities":[{"Name":"EmployeeDirectory","URL":"./reports/EmployeeDirectory","FioriURL":"$fiori-preview/ReportingService/EmployeeDirectory#preview-app"},{"Name":"AssignmentView","URL":"./reports/AssignmentView","FioriURL":"$fiori-preview/ReportingService/AssignmentView#preview-app"},{"Name":"LeavesView","URL":"./reports/LeavesView","FioriURL":"$fiori-preview/ReportingService/LeavesView#preview-app"}],"EntitiesCount":3}]}
+                            this.getView().setModel(new JSONModel(data));
+                        }
+                    });
+                });
+                var oApp = new App()
+                var previewView = sap.ui.view({
+                    viewName: "assets.Preview",
+                    type: sap.ui.core.mvc.ViewType.XML
+                });
+                oApp.addPage(new Page({
+                    content: [previewView],
+                    showHeader: false
+                })).placeAt("content");
+            });
+
+        }(jQuery, sap.m.App, sap.m.Page));
+    </script>
+    <div id="content"></div>
+</body>
+
+</html>

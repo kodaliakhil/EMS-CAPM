@@ -1,0 +1,4 @@
+ID;createdAt;createdBy;modifiedAt;modifiedBy;name;email;phone;dateOfBirth;dateOfExit;salary;department_ID;manager_ID;dateOfJoining
+9c69e356-7bbe-464c-805f-0aa377e585e7;2025-12-03T09:25:27+0530;createdBy4658;2025-12-03T09:25:27+0530;modifiedBy677;Akhil Kodali;akhil.kodali@example.com;+91-900000001;1997-04-15;;1200000.00;ce7130c5-98c7-406e-b386-91178df685fe;a120ef2d-9058-4b45-8c67-7737fbbc0e8a;2024-08-01
+a120ef2d-9058-4b45-8c67-7737fbbc0e8a;2025-12-03T09:25:29+0530;createdBy817;2025-12-03T09:25:29+0530;modifiedBy7488;Priya Rao;priya.rao@example.com;+91-900000002;1994-11-02;;1500000.00;b3410498-fa48-450b-94ec-cb518ccd353e;;2023-02-10
+516f2498-68fd-4778-9367-002477459bf8;2025-12-03T09:25:41+0530;createdBy1690;2025-12-03T09:25:41+0530;modifiedBy1195;Mohsin Shaikh;mohsin.shaikh@example.com;+91-900000003;1988-05-20;;2500000.00;ce7130c5-98c7-406e-b386-91178df685fe;a120ef2d-9058-4b45-8c67-7737fbbc0e8a;2016-06-01

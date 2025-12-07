@@ -1,0 +1,50 @@
+{
+    "name": "EMS_CAP",
+    "version": "1.0.0",
+    "description": "Production‑ready Employee Management System using SAP CAP (Node.js runtime).",
+    "dependencies": {
+        "@cap-js/hana": "^2",
+        "@sap-cloud-sdk/http-client": "^4.2.0",
+        "@sap-cloud-sdk/util": "^4.2.0",
+        "@sap/cds": "^9",
+        "@sap/low-code-event-handler": "^1.2.5",
+        "@sap/xsenv": ">=3.3.2 <3.3.3",
+        "@sap/xssec": "^4.11.2",
+        "express": "^4",
+        "hdb": "^2.26.2",
+        "passport": "^0.7.0"
+    },
+    "devDependencies": {
+        "@cap-js/cds-test": "^0.4.1",
+        "@cap-js/sqlite": "^2",
+        "@sap/dev-cap-tools": "^1.31.0",
+        "cds-swagger-ui-express": "^0.10.0"
+    },
+    "scripts": {
+        "start": "cds-serve",
+        "start-local": "npm run generate-entry-point && npm run cds-watch",
+        "generate-entry-point": "dev-cap-tools gen-entrypoint",
+        "cds-watch": "cds watch --open",
+        "dev": "cds watch",
+        "test": "cds test"
+    },
+    "private": true,
+    "cds": {
+        "requires": {
+            "[production]": {
+                "db": "hana",
+                "auth": "xsuaa"
+            },
+            "auth": {
+                "[development]": {
+                    "kind": "dummy",
+                    "impl": "./auth/header-auth.js"
+                },
+                "[production]": {
+                    "kind": "xsuaa"
+                }
+            }
+        }
+    },
+    "lcap": true
+}

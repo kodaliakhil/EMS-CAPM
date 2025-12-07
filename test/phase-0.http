@@ -1,0 +1,14 @@
+### 1) Root (expect a response; possibly a landing index or 404 before services exist)
+GET http://localhost:4004/
+
+
+### 2) Metadata (will be 404 until services are defined)
+GET http://localhost:4004/$metadata
+
+
+### 3) Non-existing path (expect 404)
+GET http://localhost:4004/ping
+
+
+### 4) Check headers (server powered by CAP)
+GET http://localhost:4004/

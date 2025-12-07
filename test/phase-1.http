@@ -1,0 +1,20 @@
+
+### Service metadata
+GET http://localhost:4004/catalog/$metadata
+
+### List employees
+GET http://localhost:4004/catalog/Employees
+
+### List departments
+GET http://localhost:4004/catalog/Departments
+###  List employees with department and manager in expanded
+GET http://localhost:4004/catalog/Employees?$expand=department,manager
+### 3) Filter leaves by status
+GET http://localhost:4004/catalog/Leaves?$filter=status eq 'REQUESTED'
+#### 4) Expand assignment details (employee, project, role)
+GET http://localhost:4004/catalog/Assignments?$expand=employee,project,role
+
+### 5) Employees who have managers (someone references them as manager) — example query pattern
+GET http://localhost:4004/catalog/Employees?$filter=manager_ID ne null
+
+

@@ -1,0 +1,23 @@
+{
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.admin",
+      "description": "admin"
+    },
+    {
+      "name": "$XSAPPNAME.hr",
+      "description": "hr"
+    },
+    {
+      "name": "$XSAPPNAME.manager",
+      "description": "manager"
+    },
+    {
+      "name": "$XSAPPNAME.employee",
+      "description": "employee"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [],
+  "authorities-inheritance": false
+}

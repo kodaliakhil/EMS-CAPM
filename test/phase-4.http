@@ -1,0 +1,46 @@
+
+
+###
+GET http://localhost:4004/hr/Leaves
+### Approving a Leave
+POST http://localhost:4004/hr/Leaves('f8b23f40-6f20-4a44-993e-25525ba1d94f')/approveLeave
+Content-Type: application/json
+
+### Request Leave
+
+GET http://localhost:4004/hr/Employees
+###
+POST http://localhost:4004/hr/requestLeave
+Content-Type: application/json
+
+{
+  "employee_ID":"516f2498-68fd-4778-9367-002477459bf8",
+  "type": "SICK",
+  "startDate": "2025-02-01",
+  "endDate": "2025-02-05"
+}
+
+
+###
+GET http://localhost:4004/admin/Projects
+
+###
+GET http://localhost:4004/admin/Assignments?$expand=employee,project
+
+### assignProject — add an assignment with 25% allocation
+POST http://localhost:4004/hr/assignProject
+Content-Type: application/json
+
+{
+  "employeeID": "516f2498-68fd-4778-9367-002477459bf8",
+  "projectID":  "389c99d7-5e12-4ae7-aade-a6363f0bf29b",
+  "roleName":   "Developer",
+  "allocation": 25
+}
+
+### employeeCountByDepartment (function) — department-wise headcount
+GET http://localhost:4004/hr/employeeCountByDepartment()
+
+
+###allocationByEmployee (function) — total active allocation%
+GET http://localhost:4004/hr/allocationByEmployee(employeeID='516f2498-68fd-4778-9367-002477459bf8')

@@ -1,0 +1,95 @@
+
+openapi: 3.0.3
+info:
+  title: EMS — SAP CAP (HR/Admin/Reporting)
+  version: 1.0.0
+servers:
+  - url: http://localhost:4004
+paths:
+  /hr/Employees:
+    get:
+      summary: List employees
+      responses:
+        '200': { description: OK }
+    post:
+      summary: Create employee
+      requestBody:
+        required: true
+        content:
+          application/json: { schema: { $ref: '#/components/schemas/Employee' } }
+      responses:
+        '201': { description: Created }
+  /hr/Employees/{id}:
+    patch:
+      summary: Update employee (ETag via If-Match)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json: { schema: { $ref: '#/components/schemas/EmployeePartial' } }
+      responses:
+        '200': { description: Updated }
+  /hr/assignProject:
+    post:
+      summary: Unbound action — assign project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                employeeID: { type: string, format: uuid }
+                projectID:  { type: string, format: uuid }
+                role_ID:    { type: string, format: uuid }
+                roleName:   { type: string }
+                allocation: { type: integer, minimum: 0, maximum: 100 }
+      responses:
+        '200': { description: Assignment created }
+  /hr/requestLeave:
+    post:
+      summary: Unbound action — request leave
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                employeeID: { type: string, format: uuid }
+                type:       { type: string, enum: [ANNUAL,SICK,UNPAID,COMP_OFF] }
+                startDate:  { type: string, format: date }
+                endDate:    { type: string, format: date }
+      responses:
+        '200': { description: Leave created (REQUESTED) }
+  /hr/Leaves/{id}/approveLeave:
+    post:
+      summary: Bound action — approve leave
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Approved leave }
+components:
+  schemas:
+    Employee:
+      type: object
+      properties:
+        name: { type: string }
+        email: { type: string, format: email }
+        phone:{ type: string }
+        dateOfBirth:   { type: string, format: date }
+        dateOfJoining: { type: string, format: date }
+        dateOfExit:    { type: string, format: date, nullable: true }
+        salary: { type: number }
+        department_ID: { type: string, format: uuid }
+        manager_ID:    { type: string, format: uuid }
+    EmployeePartial:
+      type: object
+      description: Partial update payload for Employee

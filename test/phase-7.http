@@ -1,0 +1,20 @@
+
+
+
+###
+Get http://localhost:4004/hr/Employees
+
+###
+Get http://localhost:4004/hr/Projects
+###
+POST http://localhost:4004/hr/assignProject
+Content-Type: application/json
+x-user: hr-1
+x-roles: hsjd
+
+{
+  "employeeID": "516f2498-68fd-4778-9367-002477459bf8",
+  "projectID":  "389c99d7-5e12-4ae7-aade-a6363f0bf29b",
+  "roleName":   "Developer",
+  "allocation": 15
+}

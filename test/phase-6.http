@@ -1,0 +1,34 @@
+
+POST http://localhost:4004/hr/Employees
+Content-Type: application/json
+Accept-Language: de
+
+{
+  "name": "Bad Email",
+  "email": "bad_email",
+  "phone": "+91-900000777",
+  "dateOfBirth": "1990-01-01",
+  "dateOfJoining": "2025-01-01",
+  "salary": 900000,
+  "department_ID": "00000000-0000-0000-0000-000000000101"
+}
+
+
+
+
+###
+POST http://localhost:4004/hr/requestLeave
+Content-Type: application/json
+Accept-Language: de
+
+{
+  "employee_ID": "00000000-0000-0000-0000-000000000301",
+  "type": "ANNUAL",
+  "startDate": "2025-02-10",
+  "endDate": "2025-02-05"
+}
+
+
+###
+GET http://localhost:4004/hr/Employees('516f2498-68fd-4778-9367-002477459bf8')?$select=ID,name,dateOfExit,exitLabel
+Accept-Language: en

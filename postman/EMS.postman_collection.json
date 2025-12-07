@@ -1,0 +1,127 @@
+
+{
+  "info": {
+    "name": "EMS — SAP CAP",
+    "_postman_id": "a8b5f4b2-1234-4567-89ab-ems-cap",
+    "description": "Employee Management System API tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "HRService",
+      "item": [
+        {
+          "name": "List Employees",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-user", "value": "hr-1" },
+              { "key": "x-roles", "value": "hr" }
+            ],
+            "url": { "raw": "http://localhost:4004/hr/Employees", "protocol": "http", "host": ["localhost"], "port": "4004", "path": ["hr","Employees"] }
+          }
+        },
+        {
+          "name": "Create Employee",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-user", "value": "hr-1" },
+              { "key": "x-roles", "value": "hr" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\":\"Neha Singh\",\n  \"email\":\"neha.singh@example.com\",\n  \"phone\":\"+91-900000099\",\n  \"dateOfBirth\":\"1993-03-12\",\n  \"dateOfJoining\":\"2025-01-15\",\n  \"salary\":1200000,\n  \"department_ID\":\"00000000-0000-0000-0000-000000000101\",\n  \"manager_ID\":\"00000000-0000-0000-0000-000000000301\"\n}"
+            },
+            "url": { "raw": "http://localhost:4004/hr/Employees", "protocol": "http", "host": ["localhost"], "port": "4004", "path": ["hr","Employees"] }
+          }
+        },
+        {
+          "name": "Update Employee (PATCH with If-Match)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "If-Match", "value": "W/\"<PASTE_ETAG_FROM_GET>\"" },
+              { "key": "x-user", "value": "hr-1" },
+              { "key": "x-roles", "value": "hr" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"phone\": \"+91-900000123\" }" },
+            "url": { "raw": "http://localhost:4004/hr/Employees('<EMP-ID>')", "protocol": "http", "host": ["localhost"], "port": "4004", "path": ["hr","Employees('<EMP-ID>')"] }
+          }
+        },
+        {
+          "name": "assignProject (action)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-user", "value": "hr-1" },
+              { "key": "x-roles", "value": "hr" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n \"employeeID\":\"00000000-0000-0000-0000-000000000301\",\n \"projectID\":\"00000000-0000-0000-0000-000000000401\",\n \"roleName\":\"Developer\",\n \"allocation\":20\n}" },
+            "url": { "raw": "http://localhost:4004/hr/assignProject", "protocol": "http", "host": ["localhost"], "port": "4004", "path": ["hr","assignProject"] }
+          }
+        },
+        {
+          "name": "requestLeave (action)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-user", "value": "00000000-0000-0000-0000-000000000302" },
+              { "key": "x-roles", "value": "employee" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n \"employeeID\":\"00000000-0000-0000-0000-000000000302\",\n \"type\":\"ANNUAL\",\n \"startDate\":\"2025-02-01\",\n \"endDate\":\"2025-02-05\"\n}" },
+            "url": { "raw": "http://localhost:4004/hr/requestLeave", "protocol": "http", "host": ["localhost"], "port": "4004", "path": ["hr","requestLeave"] }
+          }
+        },
+        {
+          "name": "approveLeave (bound)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-user", "value": "mgr-101" },
+              { "key": "x-roles", "value": "manager" },
+              { "key": "x-department-id", "value": "00000000-0000-0000-0000-000000000101" }
+            ],
+            "url": { "raw": "http://localhost:4004/hr/Leaves('00000000-0000-0000-0000-000000000601')/approveLeave", "protocol": "http", "host": ["localhost"], "port": "4004", "path": ["hr","Leaves('00000000-0000-0000-0000-000000000601')","approveLeave"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ReportingService",
+      "item": [
+        {
+          "name": "AssignmentsView",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-user", "value": "mgr-101" },
+              { "key": "x-roles", "value": "manager" }
+            ],
+            "url": { "raw": "http://localhost:4004/reports/AssignmentsView?$select=employeeName,projectName,roleName,allocation&$orderby=allocation desc", "protocol": "http", "host": ["localhost"], "port": "4004", "path": ["reports","AssignmentsView"], "query": [{ "key": "$select", "value": "employeeName,projectName,roleName,allocation" }, { "key": "$orderby", "value": "allocation desc" }] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "AdminService",
+      "item": [
+        {
+          "name": "List Employees (admin only)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-user", "value": "admin-1" },
+              { "key": "x-roles", "value": "admin" }
+            ],
+            "url": { "raw": "http://localhost:4004/admin/Employees", "protocol": "http", "host": ["localhost"], "port": "4004", "path": ["admin","Employees"] }
+          }
+        }
+      ]
+    }
+  ]
+}

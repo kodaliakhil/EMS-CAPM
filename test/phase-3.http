@@ -1,0 +1,34 @@
+
+### Update dateOfExit of an employee within 45 days from today.
+PATCH http://localhost:4004/hr/Employees('9c69e356-7bbe-464c-805f-0aa377e585e7')
+Content-Type: application/json
+
+{
+    "email": "ak.k@gmail.com",
+    "dateOfExit": "2025-12-15"
+}
+
+
+### You will see exitLabel as 'EndingSoon'
+GET http://localhost:4004/hr/Employees('9c69e356-7bbe-464c-805f-0aa377e585e7')?$select=ID,name,dateOfExit,exitLabel
+
+
+
+
+### Salary < 0
+PATCH http://localhost:4004/hr/Employees('9c69e356-7bbe-464c-805f-0aa377e585e7')
+Content-Type: application/json
+
+{
+  "salary": 0
+}
+
+### dateOfExit before dateOfJoining (should fail)
+PATCH http://localhost:4004/hr/Employees('9c69e356-7bbe-464c-805f-0aa377e585e7')
+Content-Type: application/json
+
+{
+  "dateOfExit": "2024-01-01"
+}
+
+

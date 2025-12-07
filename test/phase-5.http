@@ -1,0 +1,12 @@
+### Read employee and capture ETag:
+
+GET http://localhost:4004/hr/Employees('516f2498-68fd-4778-9367-002477459bf8')
+
+###
+PATCH http://localhost:4004/hr/Employees('516f2498-68fd-4778-9367-002477459bf0')
+Content-Type: application/json
+If-Match: W/"2024-12-03T03:55:41.000Z"
+
+{
+  "phone": "+91-90000067"
+}
